@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Something for 2027 ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;1,600&family=Space+Mono:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --stripe-blue: #c8e1f5;
+      --stripe-cream: #fff9ec;
+      --red-pop: #e6492d;
+      --navy: #1e2d4a;
+      --gold: #f4c430;
+      --paper: #fdfaf2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      background-color: var(--stripe-cream);
+      background-image: repeating-linear-gradient(
+        90deg,
+        var(--stripe-blue) 0px,
+        var(--stripe-blue) 32px,
+        var(--stripe-cream) 32px,
+        var(--stripe-cream) 64px
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 720px;
+      text-align: center;
+      animation: fadeIn 0.5s ease;
+    }
+    .screen.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      color: var(--red-pop);
+      text-shadow: 2px 2px 0px #fff;
+      margin-bottom: 12px;
+      line-height: 1.15;
+    }
+    h2 {
+      font-size: clamp(1.3rem, 4vw, 1.9rem);
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+    p.subtitle {
+      font-size: 1.15rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+      background: rgba(255, 249, 236, 0.85);
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 20px;
+    }
+
+    /* Buttons */
+    .btn {
+      background: var(--red-pop);
+      color: #fff;
+      border: 3px solid var(--navy);
+      border-radius: 50px;
+      padding: 12px 28px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--navy);
+      transition: transform 0.1s, box-shadow 0.1s;
+      margin: 8px;
+    }
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--navy);
+    }
+    .btn.secondary {
+      background: #fff;
+      color: var(--red-pop);
+    }
+
+    /* Countdown */
+    .timer {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 24px 0 32px;
+      flex-wrap: wrap;
+    }
+    .time-box {
+      background: #fff;
+      border: 3px solid var(--navy);
+      border-radius: 16px;
+      padding: 14px 18px;
+      min-width: 82px;
+      box-shadow: 0 5px 0 var(--navy);
+    }
+    .time-num {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--red-pop);
+      line-height: 1;
+    }
+    .time-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 6px;
+    }
+
+    /* Newspaper Card */
+    .newspaper {
+      background: var(--paper);
+      border: 3px solid var(--navy);
+      padding: 26px 22px;
+      box-shadow: 8px 8px 0 var(--navy);
+      transform: rotate(-1.5deg);
+      margin: 20px auto;
+      text-align: left;
+    }
+    .news-header {
+      text-align: center;
+      border-top: 3px solid var(--navy);
+      border-bottom: 3px solid var(--navy);
+      padding: 8px 0;
+      margin-bottom: 14px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 5vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+    .news-body {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    @media (max-width: 550px) { .news-body { grid-template-columns: 1fr; } }
+    .news-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .news-photo {
+      width: 100%;
+      border-radius: 8px;
+      border: 2px solid var(--navy);
+      aspect-ratio: 4/3;
+      object-fit: cover;
+    }
+
+    /* Terms & Conditions */
+    .terms-card {
+      background: #fff;
+      border: 3px solid var(--navy);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 8px 8px 0 var(--red-pop);
+      text-align: left;
+      margin: 18px auto;
+    }
+    .terms-card ul {
+      list-style: none;
+      margin: 14px 0;
+      font-size: 1.05rem;
+    }
+    .terms-card li {
+      padding: 8px 0;
+      border-bottom: 1px dashed #ccc;
+    }
+
+    /* Three Things Hub */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 26px 0;
+    }
+    @media (max-width: 500px) { .hub-grid { grid-template-columns: 1fr; } }
+    .hub-item {
+      background: #fff;
+      border: 3px solid var(--navy);
+      border-radius: 20px;
+      padding: 22px 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 var(--navy);
+      transition: transform 0.15s;
+    }
+    .hub-item:hover { transform: translateY(-4px); }
+    .hub-icon { font-size: 2.8rem; margin-bottom: 8px; }
+    .hub-title { font-weight: 700; font-size: 1.05rem; color: var(--red-pop); }
+
+    /* Photo Recap Grid */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      background: #fff;
+      border: 3px solid var(--navy);
+      padding: 14px;
+      border-radius: 16px;
+      margin: 16px 0;
+    }
+    .photo-grid img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid var(--navy);
+    }
+
+    /* Letter */
+    .letter-card {
+      background: var(--paper);
+      border: 3px solid var(--navy);
+      border-radius: 14px;
+      padding: 30px 26px;
+      box-shadow: 8px 8px 0 var(--navy);
+      text-align: left;
+      font-family: 'Caveat', cursive;
+      font-size: 1.65rem;
+      line-height: 1.45;
+      margin: 18px 0;
+    }
+
+    /* Receipt */
+    .receipt {
+      background: #fff;
+      border: 3px dashed var(--navy);
+      padding: 24px;
+      max-width: 380px;
+      margin: 18px auto;
+      font-family: 'Space Mono', monospace;
+      text-align: left;
+      box-shadow: 8px 8px 0 var(--navy);
+    }
+    .receipt h3 {
+      text-align: center;
+      border-bottom: 2px dashed var(--navy);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin: 8px 0;
+    }
+    .receipt-total {
+      border-top: 2px dashed var(--navy);
+      margin-top: 12px;
+      padding-top: 10px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCREEN 1: COUNTDOWN -->
+  <div id="s1" class="screen active">
+    <h2>A little countdown to 2027</h2>
+    <p class="subtitle">Something exciting is about to begin... ✨</p>
+    <div class="timer">
+      <div class="time-box"><div class="time-num" id="days">00</div><div class="time-label">Days</div></div>
+      <div class="time-box"><div class="time-num" id="hours">00</div><div class="time-label">Hours</div></div>
+      <div class="time-box"><div class="time-num" id="mins">00</div><div class="time-label">Minutes</div></div>
+      <div class="time-box"><div class="time-num" id="secs">00</div><div class="time-label">Seconds</div></div>
+    </div>
+    <button class="btn" onclick="go('s2')">LET'S GO! →</button>
+  </div>
+
+  <!-- SCREEN 2: HAPPY NEW YEAR -->
+  <div id="s2" class="screen">
+    <h1>HAPPY<br>NEW YEAR!</h1>
+    <p class="subtitle">365 new days, 365 new chances to annoy you 😌</p><br>
+    <button class="btn" onclick="go('s3')">BUT FIRST, ONE QUESTION...</button>
+  </div>
+
+  <!-- SCREEN 3: THE QUESTION -->
+  <div id="s3" class="screen">
+    <h1>Are you ready to put up with me for another year?</h1>
+    <p class="subtitle">Think carefully before clicking...</p><br>
+    <button class="btn" onclick="go('s4')">YES, OBVIOUSLY</button>
+    <button class="btn secondary" onclick="go('s3-no')">DO I HAVE A CHOICE?</button>
+  </div>
+
+  <!-- SCREEN 3B: WRONG ANSWER -->
+  <div id="s3-no" class="screen">
+    <h1>Unfortunately, your opinion has not been considered</h1>
+    <p class="subtitle">No, wrong answer. Try again. 🙄</p><br>
+    <button class="btn" onclick="go('s3')">TRY AGAIN</button>
+  </div>
+
+  <!-- SCREEN 4: BREAKING NEWS -->
+  <div id="s4" class="screen">
+    <div class="newspaper">
+      <div class="news-header">BREAKING NEWS</div>
+      <div class="news-meta">
+        <span>SPECIAL NEW YEAR EDITION</span>
+        <span>JAN 1, 2027</span>
+      </div>
+      <div class="news-body">
+        <div>
+          <div class="news-headline">YOU'RE STUCK WITH ME FOR ANOTHER YEAR</div>
+          <p style="font-size:0.95rem; line-height:1.5;">
+            Don't worry, it's gonna be a fun ride. Honestly, I'm so glad you were part of my 2026, and I'm even more excited to spend 2027 with you.
+          </p>
+        </div>
+        <!-- REPLACE WITH YOUR PHOTO URL -->
+        <img class="news-photo" src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=500" alt="Us">
+      </div>
+    </div>
+    <button class="btn" onclick="go('s5')">READ THE FINE PRINT →</button>
+  </div>
+
+  <!-- SCREEN 5: TERMS & CONDITIONS -->
+  <div id="s5" class="screen">
+    <h1>Terms & Conditions of 2027</h1>
+    <div class="terms-card">
+      <ul>
+        <li>✨ Unlimited hugs & late-night talks are mandatory.</li>
+        <li>✨ My nonsense must be tolerated at all times.</li>
+        <li>✨ Random flirty/chaotic messages must be answered promptly.</li>
+        <li>✨ Sharing snacks is non-negotiable.</li>
+        <li>✨ Leaving me on seen is strictly prohibited.</li>
+      </ul>
+      <p style="font-size:0.9rem; text-align:center; color:#666;">By continuing, you agree to all of the above!</p>
+    </div>
+    <button class="btn" onclick="go('s6')">I AGREE (CONTINUE) →</button>
+  </div>
+
+  <!-- SCREEN 6: THREE LITTLE THINGS HUB -->
+  <div id="s6" class="screen">
+    <h1>Three little things, just for you</h1>
+    <p class="subtitle">Tap on each one to open ✨</p>
+    <div class="hub-grid">
+      <div class="hub-item" onclick="go('s6-photos')">
+        <div class="hub-icon">📸</div>
+        <div class="hub-title">2026 Recap</div>
+      </div>
+      <div class="hub-item" onclick="go('s6-letter')">
+        <div class="hub-icon">💌</div>
+        <div class="hub-title">A Little Note</div>
+      </div>
+      <div class="hub-item" onclick="go('s6-song')">
+        <div class="hub-icon">🎵</div>
+        <div class="hub-title">Our Song</div>
+      </div>
+    </div>
+    <button class="btn secondary" onclick="go('s7')">One last thing →</button>
+  </div>
+
+  <!-- SUB-SCREEN: PHOTO RECAP -->
+  <div id="s6-photos" class="screen">
+    <h2>Our little 2026 recap ♡</h2>
+    <div class="photo-grid">
+      <!-- REPLACE THESE 4 LINKS WITH YOUR OWN PHOTOS -->
+      <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=400" alt="Memory 1">
+      <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400" alt="Memory 2">
+      <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400" alt="Memory 3">
+      <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=400" alt="Memory 4">
+    </div>
+    <p class="subtitle">A few moments that made my 2026 special.</p><br>
+    <button class="btn" onclick="go('s6')">← Back</button>
+  </div>
+
+  <!-- SUB-SCREEN: LETTER -->
+  <div id="s6-letter" class="screen">
+    <h2>To my favourite human</h2>
+    <div class="letter-card">
+      Life gets a little too much sometimes, so I just wanted to remind you that you're doing way better than you think.<br><br>
+      I hope 2027 is ridiculously kind to you and brings you everything you've been quietly wishing for. Here's to another year of laughing, figuring things out, and making memories. I'm really glad you're here.<br><br>
+      Happy New Year ✨
+    </div>
+    <button class="btn" onclick="go('s6')">← Back</button>
+  </div>
+
+  <!-- SUB-SCREEN: SONG -->
+  <div id="s6-song" class="screen">
+    <h2>Press play 🎧</h2>
+    <div style="border:3px solid var(--navy); border-radius:16px; overflow:hidden; margin:16px 0; background:#000;">
+      <!-- REPLACE THE YOUTUBE VIDEO ID BELOW IF YOU WANT A DIFFERENT SONG -->
+      <iframe width="100%" height="260" src="https://www.youtube.com/embed/qM_l45gJ0gE" title="Song" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+    <button class="btn" onclick="go('s6')">← Back</button>
+  </div>
+
+  <!-- SCREEN 7: MEMBERSHIP RECEIPT -->
+  <div id="s7" class="screen">
+    <h1>You're officially stuck with me.</h1>
+    <div class="receipt">
+      <h3>2027 MEMBERSHIP RECEIPT</h3>
+      <div class="receipt-row"><span>MEMBER:</span><span>MY FAVOURITE PERSON</span></div>
+      <div class="receipt-row"><span>DURATION:</span><span>ALL OF 2027</span></div>
+      <div class="receipt-row"><span>STATUS:</span><span>RENEWED ✓</span></div>
+      <div class="receipt-row"><span>ANNOYANCE LEVEL:</span><span>HIGH</span></div>
+      <div class="receipt-row"><span>REFUNDS:</span><span>NON-REFUNDABLE</span></div>
+      <div class="receipt-total"><span>TOTAL DUE:</span><span>₹0.00 (PRICELESS)</span></div>
+      <p style="text-align:center; font-size:0.75rem; margin-top:16px;">THANK YOU FOR STAYING!<br>HAPPY NEW YEAR 2027</p>
+    </div>
+    <button class="btn" onclick="go('s1')">Replay from start ↺</button>
+  </div>
+
+  <script>
+    function go(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    // Live Countdown to Jan 1, 2027
+    const targetDate = new Date("Jan 1, 2027 00:00:00").getTime();
+    function updateTimer() {
+      const now = new Date().getTime();
+      const diff = Math.max(0, targetDate - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('mins').textContent = String(m).padStart(2, '0');
+      document.getElementById('secs').textContent = String(s).padStart(2, '0');
+    }
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>
