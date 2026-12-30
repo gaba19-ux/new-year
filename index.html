@@ -11,7 +11,6 @@
       --stripe-cream: #fff9ec;
       --red-pop: #e6492d;
       --navy: #1e2d4a;
-      --gold: #f4c430;
       --paper: #fdfaf2;
     }
 
@@ -196,45 +195,27 @@
       border-bottom: 1px dashed #ccc;
     }
 
-    /* Three Things Hub */
+    /* Two Things Hub */
     .hub-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin: 26px 0;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      max-width: 480px;
+      margin: 26px auto;
     }
-    @media (max-width: 500px) { .hub-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 450px) { .hub-grid { grid-template-columns: 1fr; } }
     .hub-item {
       background: #fff;
       border: 3px solid var(--navy);
       border-radius: 20px;
-      padding: 22px 14px;
+      padding: 26px 16px;
       cursor: pointer;
       box-shadow: 0 6px 0 var(--navy);
       transition: transform 0.15s;
     }
     .hub-item:hover { transform: translateY(-4px); }
     .hub-icon { font-size: 2.8rem; margin-bottom: 8px; }
-    .hub-title { font-weight: 700; font-size: 1.05rem; color: var(--red-pop); }
-
-    /* Photo Recap Grid */
-    .photo-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      background: #fff;
-      border: 3px solid var(--navy);
-      padding: 14px;
-      border-radius: 16px;
-      margin: 16px 0;
-    }
-    .photo-grid img {
-      width: 100%;
-      aspect-ratio: 1/1;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 2px solid var(--navy);
-    }
+    .hub-title { font-weight: 700; font-size: 1.1rem; color: var(--red-pop); }
 
     /* Letter */
     .letter-card {
@@ -265,6 +246,14 @@
       text-align: center;
       border-bottom: 2px dashed var(--navy);
       padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .receipt-photo {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid var(--navy);
       margin-bottom: 14px;
     }
     .receipt-row {
@@ -335,8 +324,8 @@
             Don't worry, it's gonna be a fun ride. Honestly, I'm so glad you were part of my 2026, and I'm even more excited to spend 2027 with you.
           </p>
         </div>
-        <!-- REPLACE WITH YOUR PHOTO URL -->
-        <img class="news-photo" src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=500" alt="Us">
+        <!-- PHOTO 1 -->
+        <img class="news-photo" src="pic1.jpg" alt="Us">
       </div>
     </div>
     <button class="btn" onclick="go('s5')">READ THE FINE PRINT →</button>
@@ -358,15 +347,11 @@
     <button class="btn" onclick="go('s6')">I AGREE (CONTINUE) →</button>
   </div>
 
-  <!-- SCREEN 6: THREE LITTLE THINGS HUB -->
+  <!-- SCREEN 6: TWO LITTLE THINGS HUB -->
   <div id="s6" class="screen">
-    <h1>Three little things, just for you</h1>
+    <h1>Two little things, just for you</h1>
     <p class="subtitle">Tap on each one to open ✨</p>
     <div class="hub-grid">
-      <div class="hub-item" onclick="go('s6-photos')">
-        <div class="hub-icon">📸</div>
-        <div class="hub-title">2026 Recap</div>
-      </div>
       <div class="hub-item" onclick="go('s6-letter')">
         <div class="hub-icon">💌</div>
         <div class="hub-title">A Little Note</div>
@@ -377,20 +362,6 @@
       </div>
     </div>
     <button class="btn secondary" onclick="go('s7')">One last thing →</button>
-  </div>
-
-  <!-- SUB-SCREEN: PHOTO RECAP -->
-  <div id="s6-photos" class="screen">
-    <h2>Our little 2026 recap ♡</h2>
-    <div class="photo-grid">
-      <!-- REPLACE THESE 4 LINKS WITH YOUR OWN PHOTOS -->
-      <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=400" alt="Memory 1">
-      <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400" alt="Memory 2">
-      <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400" alt="Memory 3">
-      <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=400" alt="Memory 4">
-    </div>
-    <p class="subtitle">A few moments that made my 2026 special.</p><br>
-    <button class="btn" onclick="go('s6')">← Back</button>
   </div>
 
   <!-- SUB-SCREEN: LETTER -->
@@ -419,6 +390,8 @@
     <h1>You're officially stuck with me.</h1>
     <div class="receipt">
       <h3>2027 MEMBERSHIP RECEIPT</h3>
+      <!-- PHOTO 2 -->
+      <img class="receipt-photo" src="pic2.jpg" alt="Us">
       <div class="receipt-row"><span>MEMBER:</span><span>MY FAVOURITE PERSON</span></div>
       <div class="receipt-row"><span>DURATION:</span><span>ALL OF 2027</span></div>
       <div class="receipt-row"><span>STATUS:</span><span>RENEWED ✓</span></div>
